@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head><title>program 4</title>
+    </head>
+
+<style>
+    div{
+        border: 3px solid black;
+        margin:auto;
+        text-align: center;
+    }
+</style>
+
+    <body ng-app="myapp" >
+        <div ng-controller="myCtrl">
+        <h1> Factorial & Square</h1>
+        <p>Enter the number:<input type="number" ng-model="num"></p>
+        <button ng-click="cal()">Calculate</button>
+        <h3>Factorial={{fact}}</h3>
+        <h3>Square={{square}}</h3>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <script>
+        var app=angular.module("myapp",[])
+        app.controller("myCtrl",function($scope)
+        {
+        $scope.cal=function(){
+        $scope.fact=1;
+        for(i=1;i<=$scope.num;i++)
+        $scope.fact=$scope.fact*i;
+        $scope.square= $scope.num*$scope.num;
+
+        }
+
+        })
+    </script>
+    </body>
+</html>
